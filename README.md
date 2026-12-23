@@ -12,6 +12,17 @@
 
 ---
 
+## المستندات
+
+مستندات المشروع في مجلد [`docs/`](docs/):
+
+- [GHARS — Greener Spaces with AI](<docs/GHARS  Greener Spaces with AI.pdf>): مستند تعريف المشروع.
+- [غرس — عرض النموذج الأولي](<docs/غرس — عرض النموذج الأولي.pdf>): عرض النموذج الأولي.
+- [ghars-ai-feature](docs/ghars-ai-feature.pdf): وصف وظائف الذكاء الاصطناعي.
+- [ghars-backend-api](<docs/ghars-backend-api (1).pdf>): وصف الواجهة الخلفية ونقاط API.
+
+---
+
 ## النطاق: الرياض فقط، ولماذا
 
 غرس يخدم حاليًا **مدينة الرياض وحدها** (مناخ حار جاف).
