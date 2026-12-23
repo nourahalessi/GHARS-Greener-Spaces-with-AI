@@ -68,11 +68,7 @@
 
 ### على الجوال
 
-<p align="center">
-  <img src="docs/screenshots/mobile-home.webp" width="30%" alt="الرئيسية على الجوال">
-  <img src="docs/screenshots/mobile-analyze.webp" width="30%" alt="تحليل مساحة جديدة على الجوال">
-  <img src="docs/screenshots/mobile-plan.webp" width="30%" alt="خطة الغرس على الجوال">
-</p>
+<img src="docs/screenshots/mobile-showcase.webp" width="100%" alt="الرئيسية وتحليل مساحة جديدة وخطة الغرس على الجوال">
 
 ## التقنيات
 
