@@ -1,0 +1,31 @@
+# الاعتماديات ومخرجات البناء
+node_modules/
+.next/
+.next-e2e/
+.swc/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# متغيرات البيئة: كل ملفات .env* عدا القالب
+.env*
+!.env.example
+
+# مخرجات الاختبار
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# أخرى
+.vercel
+.DS_Store
+npm-debug.log*
+
+# المصدر الرسمي (محمي بحقوق النشر)
+sources/
+
+# خطوط ثمانية: ترخيصها يمنع رفعها أو استضافتها على أي منصة (ومنها GitHub).
+# تُنزَّل من https://thmanyah.com إلى app/fonts/ (انظر README).
+app/fonts/

@@ -1,0 +1,379 @@
+/*
+ * الأنماط العامة للمنصة: ألوان الهوية، والخطوط، والمسافات، وإطار التركيز، والحركات، ومكوّنات Tailwind المشتركة.
+ * دوره في المنصة: البنية العامة للتصميم في كل الصفحات.
+ * الفكرة: رموز التصميم معرّفة في @theme (مع نسب التباين المحسوبة)، والمكوّنات المتكررة (الحقول والأزرار
+ * والبطاقات والزجاج) في @layer components، وإطار التركيز وحركة الظهور خارج الطبقات حتى لا تلغيهما الأدوات.
+ * مرتبطة بـ: app/layout.tsx (تحميل الخطوط)، و components/Reveal.tsx (حركة الظهور).
+ */
+@import "tailwindcss";
+
+/*
+ * هوية غرس
+ * اللونان الأساسيان:
+ *   أخضر غابة #004632 — العناوين، الأزرار الرئيسية، الأقسام الداكنة
+ *   أخضر ورقي #269335 — الأيقونات، العناصر النشطة، النجاح
+ * وتُشتق منهما درجات: غابة عميقة للأقسام الداكنة، وبرعم فاتح للنصوص فوقها،
+ * وخلفية بيضاء، مع رمل دافئ لإطارات الصور فقط.
+ */
+@theme {
+  --font-sans: var(--font-thmanyah-sans), system-ui, sans-serif;
+  --font-display: var(--font-thmanyah-display), var(--font-thmanyah-sans), serif;
+
+  --color-forest: #004632;
+  --color-forest-hover: #00382a;
+  --color-deep: #062b20; /* غابة عميقة: البطل والتذييل */
+  --color-leaf: #269335;
+  --color-danger: #b42318; /* أحمر الأخطاء في نموذجي الدخول والتسجيل (تباينه 6.5:1 على الأبيض) */
+  --color-sprout: #c6e8b0; /* برعم فاتح: نصوص مميّزة فوق الأخضر الداكن */
+  /*
+   * ===== التباين (WCAG 2.1 AA) =====
+   * نسب التباين المحسوبة لكل درجة نصية على الأبيض/الكريمي/البلاطات:
+   *   ink 16:1 · muted 6.1/5.6/5.4 · sage 5.7/5.3/5.1 · leaf-ink 5.9/5.5/5.3 — كلها فوق 4.5:1
+   * الأخضر الورقي #269335 نسبته 3.96:1 على الأبيض: يبقى للأيقونات والحدود والعناصر الكبيرة،
+   * أما النص الصغير بالأخضر فيستخدم leaf-ink (الدرجة نفسها أغمق قليلًا).
+   * field حدود الحقول: 3.9:1 على الأبيض (الحد الأدنى للعناصر التفاعلية 3:1).
+   */
+  --color-sage: #4f6d5d; /* أخضر رمادي بتباين يتجاوز 4.5:1 على البلاطات */
+  --color-leaf-ink: #1d7329; /* نص أخضر صغير فوق الخلفيات الفاتحة */
+  --color-field: #74867c; /* حدود الحقول وخيارات النموذج */
+  --color-ink: #10221b;
+  --color-muted: #55665d;
+
+  --color-cream: #f4f7f2; /* سطح فاتح بلمسة خضراء: الحقول والبلاطات فوق الخلفية البيضاء */
+  --color-sand: #efe9da; /* رمل دافئ: إطارات الصور والتنبيهات */
+  --color-tint: #eef3ea; /* خلفيات البلاطات والأقسام */
+  --color-tint-leaf: #e2f0d9; /* النجاح والعناصر المختارة */
+  --color-line: #e0e3d4; /* حدود هادئة */
+  --color-line-leaf: #b7dba9; /* حدود خضراء */
+
+  /*
+   * ===== نظام الخطوط =====
+   * النص الأساسي 16px وارتفاع سطر 1.7، ولا يقل أي نص مقروء عن 14px:
+   * لذلك text-xs مضبوط على 14px، وهو أصغر مقاس فعلي في الموقع.
+   * تدرّج العناوين ثابت ومرن مع عرض الشاشة (clamp):
+   *   display للبطل · h1 لعناوين الصفحات · h2 لعناوين الأقسام · h3 للعناوين الفرعية · h4 لعناوين البطاقات
+   */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.7;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.7;
+  --text-display: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+  --text-display--line-height: 1.25;
+  --text-h1: clamp(1.875rem, 1.55rem + 1vw, 2.5rem);
+  --text-h1--line-height: 1.3;
+  --text-h2: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+  --text-h2--line-height: 1.3;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.4;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.4;
+
+  /*
+   * ===== نظام المسافات =====
+   * وحدة Tailwind الأساسية 4px (spacing-1). نستخدم مضاعفاتها فقط (4، 8، 12، 16، 24، 32، 40، 48، 64، 96)
+   * ولا نستخدم أنصاف الدرجات (مثل 1.5 = 6px). الحاوية: .container-page، والأقسام: .section-y.
+   */
+  --spacing: 0.25rem;
+
+  --radius-4xl: 2rem;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --shadow-soft: 0 1px 2px rgb(6 43 32 / 0.04), 0 18px 40px -24px rgb(6 43 32 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(6 43 32 / 0.05), 0 28px 50px -26px rgb(6 43 32 / 0.4);
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+html {
+  background: #ffffff;
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 100dvh;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+::selection {
+  background: var(--color-sprout);
+  color: var(--color-deep);
+}
+
+/*
+ * ===== إطار التركيز =====
+ * إطار واضح بلون الهوية لكل عنصر يصل إليه Tab (زر، رابط، حقل، بطاقة).
+ * خارج الطبقات عمدًا حتى لا تلغيه أي أداة مثل outline-none.
+ * فوق الأقسام الداكنة يتحول إلى البرعم الفاتح ليبقى ظاهرًا (تباينه 11:1).
+ */
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 3px;
+}
+.forest-light :focus-visible,
+.bg-forest :focus-visible,
+.bg-deep :focus-visible,
+.on-dark :focus-visible,
+.glass-dark :focus-visible,
+header[data-transparent="true"] :focus-visible {
+  outline-color: var(--color-sprout);
+}
+/* زر داخل حقل أبيض فوق خلفية داكنة (زر العين): الإطار بالأخضر الداكن ليظهر فوق الأبيض */
+.on-dark .focus-forest:focus-visible {
+  outline-color: var(--color-forest);
+  outline-offset: -3px;
+}
+/* عند الانتقال برابط التخطي لا نرسم إطارًا حول المحتوى كله */
+main:focus-visible {
+  outline: none;
+}
+
+/*
+ * ===== تقليل الحركة =====
+ * عند تفعيل prefers-reduced-motion تتوقف كل الحركات والانتقالات.
+ * لا توجد في الواجهة حركة تلقائية مستمرة، فالحركات كلها قصيرة وتبدأ بتفاعل المستخدم.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/*
+ * ===== حركة الظهور عند التمرير (components/Reveal.tsx) =====
+ * الصورة تتلاشى وتكبر قليلًا، ثم العناصر بفارق --reveal-delay (150ms بينها):
+ * reveal-right تنزلق من اليمين، وreveal-left من اليسار.
+ * fill-mode backwards: بعد انتهاء الحركة لا يبقى transform مثبّتًا، فيعمل تأثير المرور عاديًا.
+ * مع prefers-reduced-motion لا يضبط المكوّن أي حالة، والقاعدة العامة تلغي الحركات أيضًا.
+ */
+@keyframes reveal-img {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+[data-reveal="pending"] :is(.reveal-img, .reveal-right, .reveal-left) {
+  opacity: 0;
+}
+[data-reveal="done"] .reveal-img {
+  animation: reveal-img 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+[data-reveal="done"] .reveal-right {
+  animation: reveal-right 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+[data-reveal="done"] .reveal-left {
+  animation: reveal-left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] :is(.reveal-img, .reveal-right, .reveal-left) {
+    opacity: 1 !important;
+  }
+}
+
+@layer components {
+  /* ===== الحاوية والأقسام: عرض أقصى ثابت ومسافات جانبية متساوية في كل الصفحات ===== */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  /* غلاف الصفحات الداخلية: الحاوية نفسها مع مسافة رأسية ثابتة */
+  .page {
+    @apply mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8;
+  }
+  .section-y {
+    @apply py-16 sm:py-24;
+  }
+
+  /* ===== الحقول ===== */
+  .field-label {
+    @apply mb-2 block text-sm font-bold text-forest;
+  }
+  /* حدود بتباين 3.9:1 وارتفاع 51px، والعنصر النائب بلون sage (5.3:1) */
+  .field-input {
+    @apply min-h-11 w-full rounded-2xl border border-field bg-cream/60 px-4 py-3 text-base text-ink transition
+      placeholder:text-sage hover:border-forest focus:border-forest focus:bg-white;
+  }
+  /* الخطأ لا يُعرف باللون وحده: حدّ أسمك + رسالة نصية بأيقونة تحت الحقل */
+  .field-input[aria-invalid="true"] {
+    @apply border-forest bg-tint ring-0;
+    border-width: 2px;
+  }
+  .field-error {
+    @apply mt-2 flex items-center gap-2 text-xs font-medium text-forest;
+  }
+
+  /* ===== رابط «تخطَّ إلى المحتوى»: مخفي حتى يصل إليه Tab فيظهر أعلى الصفحة ===== */
+  .skip-link {
+    @apply fixed right-4 top-3 z-50 inline-flex min-h-11 -translate-y-24 items-center rounded-full bg-forest px-6 text-base font-bold text-white
+      shadow-lg transition focus-visible:translate-y-0;
+  }
+
+  /* ===== الأزرار: كبسولات مع دائرة سهم اختيارية (.btn-dot) =====
+   * كل زر بارتفاع 44px على الأقل (min-h-11) حتى في نسخه المصغّرة */
+  .btn-primary,
+  .btn-secondary,
+  .btn-light,
+  .btn-ghost-light {
+    @apply min-h-11;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-base font-medium text-white
+      shadow-[0_8px_20px_-10px_rgb(0_70_50/0.6)] transition hover:-translate-y-0.5 hover:bg-forest-hover
+      disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-base font-medium text-forest
+      transition hover:border-line-leaf hover:bg-tint disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sprout px-6 py-3 text-base font-bold text-deep
+      transition hover:-translate-y-0.5 hover:bg-white;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-base font-medium text-white
+      transition hover:border-white/60 hover:bg-white/10;
+  }
+  .btn-dot {
+    @apply -me-3 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15;
+  }
+  .btn-light .btn-dot,
+  .btn-secondary .btn-dot {
+    @apply bg-forest text-white;
+  }
+
+  /* ===== البطاقات ===== */
+  .card {
+    @apply rounded-4xl border border-line/70 bg-white p-6;
+    box-shadow: var(--shadow-soft);
+  }
+  .tile {
+    @apply rounded-2xl bg-cream p-3;
+  }
+  .icon-chip {
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-tint-leaf text-leaf;
+  }
+  /*
+   * الزجاج الشفاف (صفحتا الدخول و«عن غرس»): أبيض 10% فقط، وإطار أبيض 30%، وزوايا 32px، وتمويه 20px
+   * (صفحة الدخول 16px بالأداة backdrop-blur-[16px]). لا لون داكن في البطاقة نفسها حتى تظهر الصورة من خلفها.
+   */
+  .glass-clear {
+    /* أداة backdrop-blur من Tailwind (تكتب الخاصية ببادئتها وبدونها؛ كتابتها يدويًا مع var كانت تُحذف عند البناء) */
+    @apply rounded-[32px] border border-white/30 bg-white/10 backdrop-blur-[20px];
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.45);
+  }
+  /*
+   * ظل نص خفيف للنص الأبيض فوق الزجاج الشفاف (بدل تغميق البطاقة):
+   * يرسم هالة داكنة رقيقة ملاصقة للحروف، فيبقى التباين بين الحرف وما حوله فوق 4.5:1.
+   * يُلغى في العناصر ذات الخلفية البيضاء (الخانات، والأزرار البيضاء، وشارات الخطأ والتنبيه).
+   */
+  .text-halo {
+    text-shadow:
+      0 0 2px rgb(0 0 0 / 0.55),
+      0 1px 8px rgb(0 0 0 / 0.35);
+  }
+  /* المتصفح يلغي text-shadow في الأزرار افتراضيًا، فنعيده لها (مثل التبويب غير النشط) */
+  .text-halo button {
+    text-shadow: inherit;
+  }
+  .text-halo :is(input, .bg-white, .field-error, [role="alert"], [role="status"]) {
+    text-shadow: none;
+  }
+  .glass {
+    @apply rounded-3xl border border-white/15 bg-white/10 backdrop-blur-md;
+  }
+  /*
+   * بطاقات زجاجية (مستوحاة من بطاقات فوق الصور):
+   * glass-light: أبيض شبه معتم فوق الصور، النص فوقه بالأخضر الداكن (تباين يتجاوز 6:1).
+   * glass-dark: غابة شبه معتمة فوق الصور الداكنة، النص فوقه أبيض.
+   * التعتيم مرتفع عمدًا حتى لا يعتمد التباين على ما في الصورة خلفه.
+   */
+  .glass-light {
+    @apply rounded-3xl border border-white/60 bg-white/85 backdrop-blur-xl;
+    box-shadow: var(--shadow-lift);
+  }
+  .glass-dark {
+    @apply rounded-3xl border border-white/20 bg-deep/70 text-white backdrop-blur-xl;
+  }
+  /* طبقة لونية فوق الصور: داكنة كاملة على الجوال، ومتدرجة من جهة النص (اليمين) على الشاشات الأوسع */
+  .photo-overlay {
+    @apply absolute inset-0 bg-deep/80 md:bg-transparent md:bg-linear-to-l md:from-deep/95 md:via-deep/80 md:to-deep/35;
+  }
+  /* عنوان قسم: سطر صغير + عنوان serif + وصف، في الوسط */
+  .section-title {
+    @apply font-display text-h2 font-bold text-forest;
+  }
+
+  /* ===== عناصر الهوية ===== */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-tint-leaf px-4 py-2 text-xs font-bold text-forest;
+  }
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-sprout backdrop-blur;
+  }
+  /* قوس علوي: إطار مستوحى من الأقواس والأشكال العضوية */
+  .arch {
+    /* نسب مئوية حتى لا يتجاوز القوس ارتفاع العنصر فيصغّر المتصفح كل الزوايا */
+    border-radius: 50% 50% 1.5rem 1.5rem / 40% 40% 1.5rem 1.5rem;
+  }
+  /* خلفية الأقسام الداكنة: غابة عميقة مع ضوء مائل */
+  .forest-light {
+    background:
+      radial-gradient(60% 80% at 15% 0%, rgb(198 232 176 / 0.16), transparent 60%),
+      radial-gradient(50% 60% at 90% 100%, rgb(38 147 53 / 0.22), transparent 70%),
+      linear-gradient(160deg, #0a3a2b 0%, var(--color-deep) 55%, #04211a 100%);
+  }
+  .light-rays {
+    background: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 90px);
+    mask-image: linear-gradient(to bottom, black, transparent 75%);
+  }
+  /* نقاط خفيفة في الخلفية */
+  .dots {
+    background-image: radial-gradient(rgb(0 70 50 / 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
