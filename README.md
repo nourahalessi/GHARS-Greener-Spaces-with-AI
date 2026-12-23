@@ -1,365 +1,139 @@
-# غرس | نحو مساحات أكثر اخضرارًا بالذكاء الاصطناعي
+<p align="center">
+  <img src="public/logo.png" alt="غرس" width="120" />
+</p>
 
-منصة عربية مجانية تساعد الأفراد والمدارس على تشجير مساحاتهم الخاصة (الأسطح، والأفنية، والشرفات، وحدائق المدارس) في **الرياض**، بثلاث أدوات مترابطة:
+<p align="center"><a href="#ar">العربية</a> | <a href="#en">English</a></p>
 
-1. **المحلّل البيئي:** يحلّل صورة المساحة وإجابات أربعة أسئلة، ويعطي تقييمًا وملاحظات عملية.
-2. **المستشار الزراعي:** يقترح نباتات من قائمة موثوقة (57 نباتًا من «دليل النباتات بمنطقة الرياض»، ولكل نبات رقم صفحته في الدليل).
-3. **راصد النمو:** يقارن صور المتابعة عبر الزمن، وينبّه إذا مرّ 14 يومًا دون صورة جديدة.
+<a id="ar"></a>
 
-يعمل الذكاء الاصطناعي عبر Gemini، ولكل أداة بديل بقواعد بسيطة عند تعذّر الاتصال به.
+<div dir="rtl">
 
-**التقنيات:** Next.js 15 (App Router) + TypeScript + Tailwind CSS 4 + lucide-react (أيقونات) · Supabase (Auth + Postgres + Storage + RLS) · Gemini API · Vercel
+# غرس
 
----
+**نحو مساحات أكثر اخضرارًا بالذكاء الاصطناعي**
+
+![الصفحة الرئيسية لمنصة غرس](docs/screenshots/home.png)
+
+## الفكرة
+
+كثير من الناس في الرياض يرغبون في تشجير أسطح منازلهم وأفنيتها وشرفاتها وحدائق مدارسهم، لكنهم لا يعرفون من أين يبدؤون: أي نبات يناسب المساحة، وكم يحتاج من ماء وشمس، وهل ينمو بشكل صحيح.
+
+غرس منصة عربية مجانية تجيب عن هذه الأسئلة من صورة واحدة: تحلّل المساحة بالذكاء الاصطناعي، وتقترح نباتات موثوقة تلائم المناخ الحار الجاف، وتتابع نموها بالصور عبر الزمن.
+
+## الوظائف الثلاث
+
+- **المحلّل البيئي:** يقيّم صورة المساحة وإجابات أربعة أسئلة، ويعطي تقييمًا (جيد، أو متوسط، أو يحتاج إلى تحسين) مع ملاحظات عملية.
+- **المستشار الزراعي:** يقترح من 3 إلى 5 نباتات من «دليل النباتات بمنطقة الرياض» مع سبب كل اختيار، وتُحفظ في خطة الغرس.
+- **راصد النمو:** يقارن أحدث صورتين ويقدّم تقريرًا وثلاث نصائح للعناية، ويذكّر بالمتابعة كل 14 يومًا.
+
+## صور المنصة
+
+| تحليل مساحة جديدة                                  | خطة الغرس                                           |
+| -------------------------------------------------- | --------------------------------------------------- |
+| ![تحليل مساحة جديدة](docs/screenshots/analyze.png) | ![خطة الغرس](docs/screenshots/plan.png)             |
+| **المتابعة**                                       | **مشاريعي**                                         |
+| ![المتابعة](docs/screenshots/growth.png)           | ![مشاريعي](docs/screenshots/projects.png)           |
+| **عن غرس**                                         | **على الجوال**                                      |
+| ![عن غرس](docs/screenshots/about.png)              | ![الرئيسية على الجوال](docs/screenshots/mobile.png) |
+
+## التقنيات
+
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-Auth_·_Postgres_·_Storage-3FCF8E?logo=supabase&logoColor=white) ![Gemini API](https://img.shields.io/badge/Gemini_API-8E75B2?logo=googlegemini&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel)
+
+## مصدر البيانات
+
+كل النباتات المقترحة من «دليل النباتات بمنطقة الرياض» الصادر عن الهيئة العليا لتطوير مدينة الرياض (1435هـ)، ولكل نبات رقم صفحته في الدليل.
+
+## التشغيل السريع
+
+1. نزّل خطَّي ثمانية من [thmanyah.com](https://thmanyah.com) وضع ملفاتهما في `app/fonts/` ([لماذا؟](docs/TECHNICAL.md#الهوية-البصرية): ترخيص الخط يمنع إرفاقه بالمستودع).
+2. `npm install`
+3. انسخ `.env.example` إلى `.env.local` (أو اتركه فارغًا ليعمل الموقع في وضع العرض ببيانات تجريبية).
+4. `npm run dev` ثم افتح http://localhost:3000
+
+التفاصيل الكاملة (إعداد Supabase، ومسار البيانات، والاختبارات، والنشر) في [docs/TECHNICAL.md](docs/TECHNICAL.md).
+
+## الأمان
+
+- مفتاح Gemini يُقرأ على الخادم فقط، ولا يصل أي مفتاح سري إلى المتصفح.
+- سياسات RLS مفعّلة على كل الجداول، فلا يرى كل مستخدم إلا مشاريعه وصوره.
 
 ## المستندات
 
-مستندات المشروع في مجلد [`docs/`](docs/):
+- [GHARS — Greener Spaces with AI](<docs/GHARS  Greener Spaces with AI.pdf>)
+- [غرس — عرض النموذج الأولي](<docs/غرس — عرض النموذج الأولي.pdf>)
+- [ghars-ai-feature](docs/ghars-ai-feature.pdf)
+- [ghars-backend-api](<docs/ghars-backend-api (1).pdf>)
+- [التوثيق التقني](docs/TECHNICAL.md) · [اختبار الوظائف](اختبار-الوظيفة.md)
 
-- [GHARS — Greener Spaces with AI](<docs/GHARS  Greener Spaces with AI.pdf>): مستند تعريف المشروع.
-- [غرس — عرض النموذج الأولي](<docs/غرس — عرض النموذج الأولي.pdf>): عرض النموذج الأولي.
-- [ghars-ai-feature](docs/ghars-ai-feature.pdf): وصف وظائف الذكاء الاصطناعي.
-- [ghars-backend-api](<docs/ghars-backend-api (1).pdf>): وصف الواجهة الخلفية ونقاط API.
+## الإعداد
 
----
+فكرة وتصميم وتطوير: نُوره العيسي — معسكر اترا 2026
 
-## النطاق: الرياض فقط، ولماذا
-
-غرس يخدم حاليًا **مدينة الرياض وحدها** (مناخ حار جاف).
-
-**مصدر بيانات النباتات:** «دليل النباتات بمنطقة الرياض» — الهيئة العليا لتطوير مدينة الرياض (1435هـ)، ونسخته في `sources/riyadh-plants-guide.pdf`.
-
-**لماذا الرياض فقط؟**
-
-- وعد المنصة أن تقترح النباتات **من قائمة موثوقة**، لا من تخمين الذكاء الاصطناعي. الدليل الرسمي الذي اعتمدناه يغطي منطقة الرياض فقط، ولا نملك حاليًا مصدرًا مماثلًا موثوقًا لبقية المدن.
-- لكل نبات في قاعدة البيانات رقم صفحته في الدليل (`plants.source_page`)، ويظهر في بطاقة النبات: «المصدر: دليل نباتات الرياض، ص …»، فيمكن لأي شخص التحقق منه.
-- اقتراح نباتات لمدينة لا نملك لها مصدرًا موثوقًا قد يضلّل المستخدم المبتدئ، فقصر النطاق أصدق من توسيعه.
-
-**ما يعنيه ذلك في الموقع:**
-
-- نموذج التحليل لا يعرض قائمة مدن، بل سطرًا ثابتًا: «المدينة: الرياض (مناخ حار جاف)»، ويُرسل معرّف الرياض تلقائيًا. الخادم ما زال يتحقق من `cityId` ويرفض أي مدينة غير موجودة.
-- نصوص الموقع وطلبات Gemini الثلاثة (التحليل، والاقتراح، والمتابعة) تذكر أن المستخدم في الرياض.
-- يظهر المصدر في التذييل وفي كل بطاقة نبات.
-- يبقى جدول `cities` والعمود `city_id` كما هما، فإضافة مدينة لاحقًا تحتاج مصدرًا موثوقًا لنباتاتها وإعادة قائمة الاختيار فقط.
+</div>
 
 ---
 
-## الهوية البصرية
+<a id="en"></a>
 
-مطابقة لتصميم المشروع في Google Stitch ولوثيقة «هوية غرس البصرية»:
+# Ghars
 
-- **الألوان** (معرّفة في `app/globals.css`): أخضر غابة `#004632` للعناوين والأزرار، وأخضر ورقي `#269335` للأيقونات والنجاح، وأبيض وأسود، ودرجات فاتحة مشتقة للخلفيات والحدود.
-- **لغة التصميم (الإصدار الثالث):** صور فوتوغرافية كبيرة تحت طبقة خضراء داكنة تضمن تباين النص، وبطاقات زجاجية فوق الصور (`.glass-light` و`.glass-dark`)، وعناوين بخط ثمانية العرضي (serif)، ومساحات بيضاء واسعة، وظلال ناعمة (`--shadow-soft` و`--shadow-lift`)، وزوايا دائرية كبيرة. الصفحات الداخلية تبدأ برأس مصوّر قصير مع مسار التنقل (`PageTitle` في `components/ui.tsx`). الأنماط المشتركة معرّفة داخل `@layer components` في `app/globals.css`. مصادر الصور ومصوّروها في `lib/image-credits.ts`، وتُعرض في صفحة `/credits`.
-- **الخط:** ثمانية سانس للنصوص، وثمانية سيرف ديسبلاي للعناوين الكبيرة. الملفات في `app/fonts/` وتُدمج عبر `next/font/local`، كما يشترط ترخيصها. ترخيص الخط يمنع رفع ملفاته إلى أي منصة، لذلك المجلد مستبعد من المستودع (`.gitignore`)، ويُنزَّل الخط من الموقع الرسمي (انظر «تشغيل سريع»). لا تعدّل ملفات الخط ولا تعيد تسميتها.
+**Towards greener spaces with AI**
 
-## تشغيل سريع (وضع العرض، دون أي مفاتيح)
+![Ghars home page](docs/screenshots/home.png)
 
-لرؤية الواجهات والتنسيق قبل ربط Supabase وGemini:
+## The idea
 
-1. نزّل خطَّي «ثمانية سانس» و«ثمانية سيرف ديسبلاي» من الموقع الرسمي https://thmanyah.com (ترخيص الخط يمنع إرفاقه بالمستودع)، وضع هذه الملفات بأسمائها في `app/fonts/`:
-   `thmanyahsans-Regular.woff2`، و`thmanyahsans-Medium.woff2`، و`thmanyahsans-Bold.woff2`، و`thmanyahserifdisplay-Bold.woff2`، و`thmanyahserifdisplay-Black.woff2`.
-2. ثم:
+Many people in Riyadh want to green their rooftops, yards, balconies and school gardens, but don't know where to start: which plant suits the space, how much water and sun it needs, and whether it is growing well.
 
-```bash
-npm install
-npm run dev        # ثم افتح http://localhost:3000
-```
+Ghars is a free Arabic platform that answers these questions from a single photo: it analyses the space with AI, suggests trusted plants suited to the hot, dry climate, and tracks their growth with photos over time.
 
-إذا لم يوجد ملف `.env.local`، يعمل الموقع تلقائيًا في **وضع العرض**:
+## The three tools
 
-- تظهر كل الصفحات ببيانات تجريبية: 3 مشاريع في الرياض، و57 نباتًا من دليل نباتات الرياض (البيانات نفسها في `seed.sql`).
-- التحقق من المدخلات ورسائل الخطأ والنجاح تعمل كما هي.
-- التحليل والاقتراحات تُحسب بالقواعد البديلة، والمقارنة بتقرير تجريبي.
-- لا يُحفظ شيء في قاعدة بيانات (آخر مشروع حلّلته يُحفظ مؤقتًا في المتصفح).
-- يظهر شريط أصفر أعلى الصفحة يوضّح ذلك.
+- **Environmental Analyzer:** rates a photo of the space and answers to four questions (good, medium, or needs improvement) with practical notes.
+- **Planting Advisor:** suggests 3 to 5 plants from the Riyadh plant guide with a reason for each, saved to a planting plan.
+- **Growth Tracker:** compares the latest two photos, gives a report and three care tips, and reminds you to follow up every 14 days.
 
-بمجرد إضافة المفاتيح في `.env.local` وإعادة التشغيل، يعمل الموقع بالبيانات الحقيقية دون أي تعديل في الكود.
-ملفات وضع العرض: `lib/demo.ts`، و`lib/demo-seed.ts`، و`lib/demo-store.ts`، و`public/demo/`.
+## Screenshots
 
----
+| New space analysis                                  | Planting plan                                  |
+| --------------------------------------------------- | ---------------------------------------------- |
+| ![New space analysis](docs/screenshots/analyze.png) | ![Planting plan](docs/screenshots/plan.png)    |
+| **Growth tracking**                                 | **My projects**                                |
+| ![Growth tracking](docs/screenshots/growth.png)     | ![My projects](docs/screenshots/projects.png)  |
+| **About Ghars**                                     | **Mobile**                                     |
+| ![About Ghars](docs/screenshots/about.png)          | ![Home on mobile](docs/screenshots/mobile.png) |
 
-## 1. خطة البناء
+## Tech stack
 
-| المرحلة             | ما نُفّذ                                                                                                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ١. قاعدة البيانات   | `supabase/schema.sql` (5 جداول + قيود CHECK + RLS + حاوية صور خاصة بسياساتها)، `supabase/seed.sql` (الرياض و57 نباتًا من دليلها)، `supabase/more-plants.sql` (إضافة النباتات الـ32 الجديدة لقاعدة قائمة) |
-| ٢. الدخول           | تسجيل وإنشاء حساب بالبريد، ورابط تأكيد البريد (`/auth/callback`)، وحماية الصفحات في `middleware.ts`                                                                                                     |
-| ٣. المحلّل البيئي    | نموذج `/analyze`، ثم رفع الصورة إلى Storage، ثم `POST /api/analyze`، ثم Gemini، ثم الحفظ                                                                                                                |
-| ٤. المستشار الزراعي | `/projects/[id]/plan`، ثم `POST /api/recommend` (تصفية في القاعدة ثم ترتيب بـ Gemini)، ثم `POST /api/plan`                                                                                              |
-| ٥. راصد النمو       | `/projects/[id]/growth`، ثم `POST /api/growth`، ثم `POST /api/compare`، ثم الخط الزمني وتنبيه 14 يومًا                                                                                                   |
-| ٦. واجهة عامة       | `GET /api/plants?space=&water=`                                                                                                                                                                         |
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-Auth_·_Postgres_·_Storage-3FCF8E?logo=supabase&logoColor=white) ![Gemini API](https://img.shields.io/badge/Gemini_API-8E75B2?logo=googlegemini&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel)
 
-## 2. شجرة الملفات ووظيفة كل ملف
+## Data source
 
-```
-ghars/
-├── supabase/
-│   ├── schema.sql              الجداول، والقيود، وسياسات RLS، وحاوية الصور وسياساتها
-│   ├── seed.sql                الرياض و57 نباتًا من «دليل النباتات بمنطقة الرياض» مع رقم الصفحة
-│   ├── more-plants.sql         إضافة النباتات الـ32 الجديدة فقط إلى قاعدة فيها الـ25 الأصلية
-│   └── riyadh-update.sql       تحديث قاعدة قديمة إلى بيانات الرياض (يضيف source_page وينقل المشاريع القديمة إلى الرياض)
-├── sources/                    (غير مرفوع إلى المستودع)
-│   └── riyadh-plants-guide.pdf  مصدر بيانات النباتات (الهيئة العليا لتطوير مدينة الرياض، 1435هـ)
-├── public/images/              صور الموقع: hero/ (البطل)، spaces/ (أنواع المساحات)، وcta/ (الشتلة)
-├── middleware.ts               يحدّث الجلسة ويحوّل غير المسجّلين عن /projects و/analyze
-├── app/
-│   ├── layout.tsx              الهيكل العام: lang="ar" dir="rtl"، الخط، الترويسة، التذييل
-│   ├── globals.css             ألوان الهوية (أخضر/ترابي) وأنماط الحقول والأزرار
-│   ├── page.tsx                الصفحة الرئيسية (عدد النباتات يُقرأ من قاعدة البيانات)
-│   ├── credits/page.tsx        «مصادر الصور»: المصوّرون ومواقع النشر
-│   ├── error.tsx, not-found.tsx  صفحات خطأ ودّية
-│   ├── auth/
-│   │   ├── page.tsx + AuthForm.tsx   الدخول / إنشاء حساب مع التحقق ورسائل النجاح والخطأ
-│   │   ├── callback/route.ts         يستقبل رابط تأكيد البريد ويحوّله إلى جلسة
-│   │   └── signout/route.ts          تسجيل الخروج
-│   ├── projects/
-│   │   ├── page.tsx                  «مشاريعي»: بطاقات المشاريع + تنبيه 14 يومًا
-│   │   └── [id]/
-│   │       ├── plan/page.tsx + PlanClient.tsx      «خطة الغرس»: الاقتراحات والحفظ والخطة المحفوظة
-│   │       └── growth/page.tsx + GrowthClient.tsx  «المتابعة»: الرفع، والمقارنة، والخط الزمني
-│   ├── analyze/page.tsx + AnalyzeForm.tsx   «تحليل مساحة جديدة»: سطر ثابت للرياض، والصورة، والأسئلة الأربعة
-│   └── api/
-│       ├── plants/route.ts     GET عام: قائمة النباتات مع ?space= و?water= (و?climate= للتوافق)
-│       ├── analyze/route.ts    POST: التحقق، ثم Gemini أو القواعد البديلة، ثم حفظ المشروع والصورة الأولى
-│       ├── recommend/route.ts  POST: تصفية النباتات، ثم ترتيبها بـ Gemini، ثم حذف ما ليس في القائمة
-│       ├── plan/route.ts       POST: حفظ النباتات المختارة في project_plants
-│       ├── growth/route.ts     POST: تسجيل صورة متابعة جديدة
-│       └── compare/route.ts    POST: مقارنة أحدث صورتين وحفظ التقرير
-├── components/
-│   ├── Header.tsx              الترويسة (مكوّن خادم): زر الدخول أو الخروج حسب الجلسة
-│   ├── HeaderShell.tsx         الترويسة التفاعلية: الشفافية فوق البطل، وقائمة الجوال
-│   ├── NavLinks.tsx            روابط التنقل مع إبراز الصفحة الحالية
-│   ├── Reveal.tsx              حركة الظهور عند التمرير (تحترم تقليل الحركة)
-│   ├── ui.tsx                  Alert, Spinner, AiLoading, FieldError, RatingBadge, PageTitle
-│   ├── PhotoInput.tsx          اختيار صورة مع معاينة وتحقق فوري (النوع والحجم)
-│   ├── PlantCard.tsx           بطاقة النبات: الاسم، والماء، والشمس، والحجم، والسبب، ومصدره في الدليل
-│   └── ProjectNav.tsx          تبويبا الخطة والمتابعة
-├── lib/
-│   ├── constants.ts            القيم المسموحة وتسمياتها العربية، وحدود الحجم والمساحة
-│   ├── types.ts                أنواع TypeScript للبيانات
-│   ├── validation.ts           تحقق مشترك (متصفح + خادم) برسائل عربية
-│   ├── gemini.ts               استدعاء Gemini عبر REST بمخطط JSON (خادم فقط)
-│   ├── analysis.ts             الطلب والتحقق والقواعد البديلة للمحلّل البيئي
-│   ├── recommend.ts            التصفية والترتيب بـ Gemini أو بالقواعد للمستشار الزراعي
-│   ├── growth.ts               طلب المقارنة والتحقق منه لراصد النمو
-│   ├── http.ts                 مساعدات Route Handlers: المستخدم، والأخطاء، والتحقق من الصورة
-│   ├── upload.ts               رفع الصور من المتصفح إلى Storage + postJson
-│   ├── projects.ts             حساب «منذ كم يوم»، والتواريخ، وعناوين المشاريع
-│   ├── plant-count.ts          عدد النباتات الفعلي في قاعدة البيانات (للصفحة الرئيسية)
-│   ├── image-credits.ts        مسارات الصور ومصوّروها ومواقع نشرها
-│   ├── demo.ts, demo-seed.ts, demo-store.ts   بيانات وضع العرض وذاكرته المؤقتة
-│   └── supabase/{server,client,middleware}.ts   عملاء Supabase الثلاثة
-├── tests/                      اختبارات Jest لدوال lib (التحقق، والتحليل، والاقتراح، والمقارنة)
-├── e2e/                        اختبارات Playwright للواجهة في وضع العرض
-├── scripts/e2e-server.mjs      يبني نسخة وضع العرض ويشغّلها لاختبارات e2e
-├── .env.example                أسماء متغيرات البيئة (بقيم فارغة)
-├── اختبار-الوظيفة.md            سيناريوهات الاختبار اليدوي
-└── package.json, tsconfig.json, next.config.ts, postcss.config.mjs,
-    eslint.config.mjs, .prettierrc, jest.config.mjs, playwright.config.ts
-```
+All suggested plants come from the "Plants Guide for the Riyadh Region" published by the High Commission for the Development of Riyadh (1435 AH), with each plant's page number in the guide.
 
-### المكتبات وسبب كل منها
+## Quick start
 
-| المكتبة                                            | السبب                                                                                      |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `next`, `react`, `react-dom`                       | إطار العمل المطلوب                                                                         |
-| `@supabase/supabase-js`                            | التعامل مع قاعدة البيانات والتخزين والمصادقة                                               |
-| `@supabase/ssr`                                    | حفظ جلسة Supabase في الكوكيز لتعمل في Server Components وRoute Handlers وmiddleware        |
-| `tailwindcss`, `@tailwindcss/postcss`              | التنسيق المطلوب (للتطوير فقط)                                                              |
-| `lucide-react`                                     | أيقونات خطية موحّدة بدل الإيموجي، كما في تصميم Google Stitch (تُضمَّن الأيقونات المستخدمة فقط) |
-| `typescript`, `@types/*`                           | اللغة المطلوبة (للتطوير فقط)                                                               |
-| `eslint`, `eslint-config-next`, `@eslint/eslintrc` | فحص جودة الكود بقواعد Next.js وTypeScript (للتطوير فقط)                                    |
-| `prettier`, `eslint-config-prettier`               | تنسيق موحّد للكود دون تعارض مع ESLint (للتطوير فقط)                                         |
-| `jest`, `@types/jest`                              | اختبار دوال lib عبر `next/jest` (للتطوير فقط)                                              |
-| `@playwright/test`                                 | اختبار الواجهة في متصفح حقيقي (للتطوير فقط)                                                |
+1. Download the Thmanyah fonts from [thmanyah.com](https://thmanyah.com) and place them in `app/fonts/` ([why?](docs/TECHNICAL.md#الهوية-البصرية): the font license does not allow including them in the repository).
+2. `npm install`
+3. Copy `.env.example` to `.env.local` (or leave the keys empty to run in demo mode with sample data).
+4. `npm run dev`, then open http://localhost:3000
 
-لم نضف أي مكتبة أخرى: **Gemini** يُستدعى عبر `fetch` مباشرة دون SDK، و**التحقق** مكتوب يدويًا في `lib/validation.ts` دون zod، و**الرسائل** مكوّن بسيط دون مكتبة إشعارات.
+Full details (Supabase setup, data flow, tests and deployment) are in [docs/TECHNICAL.md](docs/TECHNICAL.md) (Arabic).
 
----
+## Security
 
-## 3. طريقة عمل كل وظيفة ومسار البيانات
+- The Gemini key is read on the server only; no secret key ever reaches the browser.
+- Row Level Security (RLS) is enabled on every table, so each user sees only their own projects and photos.
 
-### ① المحلّل البيئي
+## Documents
 
-```
-المتصفح (AnalyzeForm)
-  ├─ تحقق فوري: الحقول، والمساحة (0 < م² ≤ 10,000)، والشمس (0–24)، والصورة (JPG/PNG/WEBP ≤ 5MB)
-  ├─ رفع الصورة مباشرة إلى Supabase Storage ← ghars-photos/<user_id>/<uuid>.jpg
-  └─ POST /api/analyze {cityId (معرّف الرياض تلقائيًا), spaceType, area, sunHours, watering, photoPath}
-        الخادم:
-        ├─ التحقق من الجلسة ثم إعادة التحقق من كل الحقول
-        ├─ قراءة الرياض ومناخها من جدول cities (ويرفض أي cityId غير موجود)
-        ├─ تنزيل الصورة من Storage والتحقق من نوعها وحجمها فعليًا
-        ├─ Gemini (صورة + إجابات) ← JSON {rating, notes[2..5]} ← يتحقق منه الخادم
-        │    └─ عند الفشل أو انتهاء المهلة (16 ثانية): تقييم بالقواعد + رسالة توضيحية
-        └─ حفظ projects، ثم حفظ الصورة في growth_photos كنقطة بداية ← عرض التقييم
-```
+- [GHARS — Greener Spaces with AI](<docs/GHARS  Greener Spaces with AI.pdf>)
+- [Ghars — prototype presentation](<docs/غرس — عرض النموذج الأولي.pdf>)
+- [ghars-ai-feature](docs/ghars-ai-feature.pdf)
+- [ghars-backend-api](<docs/ghars-backend-api (1).pdf>)
+- [Technical documentation](docs/TECHNICAL.md) · [Functional test plan](اختبار-الوظيفة.md) (Arabic)
 
-> **لماذا يرفع المتصفح الصورة مباشرة إلى Storage؟** دوال Vercel تقبل طلبات حتى 4.5 ميغابايت فقط، والمطلوب دعم صور حتى 5 ميغابايت. سياسات التخزين تمنع الرفع خارج مجلد المستخدم، والحاوية نفسها تقيّد النوع والحجم، والخادم يتحقق مرة أخرى.
+## Credits
 
-### ② المستشار الزراعي
-
-```
-/projects/[id]/plan ← POST /api/recommend {projectId}
-  ├─ تصفية في Postgres: climates ∋ مناخ الرياض (hot_dry)، وspace_types ∋ نوع المساحة،
-  │   وwater_need ضمن ما يسمح به السقي (يومي: الكل، أسبوعي: منخفض ومتوسط، محدود: منخفض)
-  ├─ تصفية الشمس: sun_min ≤ الساعات ≤ sun_max (يتّسع الهامش ±2 إذا قلّ المرشّحون عن 3)
-  ├─ إرسال المرشّحين فقط إلى Gemini ← {recommendations:[{plant_id, reason}]}
-  ├─ الخادم يحذف أي plant_id ليس ضمن المرشّحين، ويحذف المكرر، ويأخذ 5 على الأكثر
-  │   (وإن بقي أقل من 3 يكمّل من الترتيب بالقواعد)
-  └─ عند فشل Gemini: ترتيب بالقواعد (ملاءمة الشمس، والماء، وحجم النبات مقابل المساحة) + رسالة توضيحية
-ثم يختار المستخدم ← POST /api/plan ← project_plants ← «تم حفظ خطة الغرس بنجاح»
-```
-
-### ③ راصد النمو
-
-```
-/projects/[id]/growth
-  ├─ رفع صورة إلى Storage ← POST /api/growth ← growth_photos ← «تم رفع صورة المتابعة بنجاح»
-  ├─ إذا أصبح عدد الصور 2 أو أكثر: مقارنة تلقائية ← POST /api/compare
-  │     أحدث صورتين ← Gemini ← {change, plant_status, tips[3]} ← تحقق ← حفظ في comparison_report
-  ├─ زر «قارن أحدث صورتين» يعرض خطأ إذا لم توجد صورتان (يتحقق منه المتصفح والخادم)
-  ├─ خط زمني: الصور (روابط موقّعة لمدة ساعة) مع تقرير كل منها
-  └─ تنبيه داخل الموقع (في «مشاريعي» وفي صفحة المتابعة) إذا مرّ 14 يومًا دون صورة جديدة
-```
-
-### الواجهة العامة
-
-```
-GET /api/plants                         ← كل نباتات الرياض (57 نباتًا)
-GET /api/plants?space=roof              ← نباتات تناسب الأسطح
-GET /api/plants?water=low               ← نباتات احتياجها من الماء منخفض
-GET /api/plants?space=roof&water=low    ← الشرطان معًا
-GET /api/plants?space=school_garden     ← نباتات حدائق المدارس (لا تشمل النباتات السامة)
-GET /api/plants?climate=hot_dry         ← باقٍ للتوافق (كل نباتات الرياض hot_dry)
-GET /api/plants?space=garage            ← 400: «قيمة نوع المساحة غير صحيحة. القيم المسموحة: roof، yard، balcony، school_garden»
-GET /api/plants?water=xyz               ← 400: «قيمة الاحتياج من الماء غير صحيحة. القيم المسموحة: low، medium، high»
-```
-
-| المعامل   | القيم المسموحة                                                               |
-| --------- | ---------------------------------------------------------------------------- |
-| `space`   | `roof` (سطح)، `yard` (فناء)، `balcony` (شرفة)، `school_garden` (حديقة مدرسة) |
-| `water`   | `low` (منخفض)، `medium` (متوسط)، `high` (مرتفع)                              |
-| `climate` | `hot_dry`، `coastal_humid`، `temperate` (للتوافق فقط)                        |
-
-شكل الاستجابة:
-
-```json
-{
-  "count": 6,
-  "filters": { "space": "roof", "water": "low" },
-  "source": "دليل النباتات بمنطقة الرياض — الهيئة العليا لتطوير مدينة الرياض (1435هـ)",
-  "plants": [{ "id": 10, "name_ar": "السنا الفضي", "water_need": "low", "source_page": 280, "...": "..." }]
-}
-```
-
-### الأمان
-
-- **RLS** مفعّل على كل الجداول: يرى المستخدم مشاريعه ونباتات خططه وصوره فقط، والمدن والنباتات للقراءة فقط.
-- الصور في حاوية **خاصة**، ولا يقرأ المستخدم إلا مجلده `<user_id>/`، وتُعرض بروابط موقّعة مؤقتة.
-- `GEMINI_API_KEY` على الخادم فقط (دون بادئة `NEXT_PUBLIC_`)، و`lib/gemini.ts` يرفض العمل في المتصفح.
-- **لا يُستخدم مفتاح `service_role` إطلاقًا**؛ كل استعلامات الخادم تعمل بجلسة المستخدم، فتنطبق عليها RLS.
-- المفتاح `anon` عام بطبيعته في Supabase، والحماية مصدرها سياسات RLS.
-
----
-
-## 4. إعداد Supabase
-
-1. أنشئ مشروعًا جديدًا في [supabase.com](https://supabase.com).
-2. افتح **SQL Editor** وشغّل ملفات `supabase/` بهذا الترتيب (لصق المحتوى ثم Run):
-
-   | الحالة                            | الملفات بالترتيب                                         |
-   | --------------------------------- | -------------------------------------------------------- |
-   | قاعدة جديدة                       | `schema.sql` ثم `seed.sql` (الرياض و57 نباتًا)            |
-   | قاعدة فيها النباتات الـ25 الأصلية | `more-plants.sql` فقط (يضيف النباتات الـ32 الجديدة)      |
-   | قاعدة قديمة فيها مدن متعددة       | `schema.sql` ثم `riyadh-update.sql` ثم `more-plants.sql` |
-   - كل الملفات آمنة لإعادة التشغيل (`if not exists` و`on conflict`).
-   - مشاريع Supabase الجديدة لا تمنح الدورين `anon` و`authenticated` صلاحيات الجداول تلقائيًا؛ أوامر `GRANT` موجودة في `schema.sql` (قسم «صلاحيات الوصول للجداول»)، والحماية تبقى عبر RLS.
-   - `riyadh-update.sql` ينقل مشاريع المدن الأخرى إلى الرياض بدل حذفها. لحذفها بدلًا من ذلك، يُستبدل أمر `update public.projects …` في الملف بـ:
-     `delete from public.projects where city_id <> (select id from public.cities where name = 'الرياض');`
-   - للتحقق بعد التشغيل: `select count(*) from public.cities;` يعيد 1، و`select count(*) from public.plants;` يعيد 57.
-
-3. تحقّق من **Storage**: يجب أن ترى حاوية `ghars-photos` (خاصة، 5MB، JPG/PNG/WEBP).
-4. من **Authentication → Providers** تأكد أن **Email** مفعّل.
-   - إن بقي «Confirm email» مفعّلًا، يصل المستخدم رابط تأكيد.
-   - للتجربة السريعة محليًا يمكن تعطيله، فيدخل المستخدم مباشرة بعد التسجيل.
-5. من **Authentication → URL Configuration**:
-   - **Site URL**: `http://localhost:3000` محليًا، ثم رابط Vercel عند النشر.
-   - **Redirect URLs**: `http://localhost:3000/auth/callback` ورابط `/auth/callback` على نطاق Vercel.
-6. من **Project Settings → API** انسخ `Project URL` و`anon public key` إلى `.env.local`.
-
-## 5. متغيرات البيئة والتشغيل المحلي
-
-المتطلبات: Node.js 18.18 أو أحدث (يُفضّل 20 فأحدث).
-
-| المتغير                         | الوصف                                                                                        |
-| ------------------------------- | -------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`      | رابط مشروع Supabase (عام)                                                                    |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | المفتاح العام anon (عام، والحماية عبر RLS)                                                   |
-| `GEMINI_API_KEY`                | مفتاح Gemini من [Google AI Studio](https://aistudio.google.com/apikey) (سرّي، على الخادم فقط) |
-| `GEMINI_MODEL`                  | اختياري؛ الافتراضي `gemini-2.5-flash`                                                        |
-| `NEXT_PUBLIC_SITE_URL`          | الرابط العام للموقع، ويُستخدم في رابط تأكيد البريد                                            |
-
-```bash
-npm install
-cp .env.example .env.local     # ثم تُملأ القيم في .env.local
-npm run dev                    # http://localhost:3000
-```
-
-- `.env.local` وكل ملفات `.env*` مستبعدة من Git عدا `.env.example`.
-- بدون مفتاحي Supabase يعمل الموقع في **وضع العرض** (انظر أعلاه).
-- لتجربة الوضع البديل للذكاء الاصطناعي: قيمة خاطئة في `GEMINI_API_KEY` تُظهر تقييمات واقتراحات بالقواعد مع رسالة توضيحية.
-
-أوامر المشروع:
-
-| الأمر                          | الوظيفة                                                         |
-| ------------------------------ | --------------------------------------------------------------- |
-| `npm run dev`                  | خادم التطوير                                                    |
-| `npm run build` ثم `npm start` | بناء الإنتاج وتشغيله                                            |
-| `npm run typecheck`            | فحص الأنواع (TypeScript)                                        |
-| `npm run lint`                 | فحص ESLint                                                      |
-| `npm run format`               | تنسيق كل الملفات بـ Prettier (`npm run format:check` للفحص فقط) |
-| `npm test`                     | اختبارات Jest للدوال                                            |
-| `npm run test:e2e`             | اختبارات Playwright للواجهة                                     |
-
-## الاختبارات
-
-### اختبارات الدوال (Jest)
-
-```bash
-npm test
-```
-
-في `tests/`: التحقق من المدخلات ورسائله العربية (`lib/validation.ts`)، والتحقق من ردود Gemini في التحليل والاقتراح والمقارنة (`parseAnalysis`، و`rankWithGemini`، و`parseComparison` التي ترفض الرد إن لم تكن فيه 3 نصائح بالضبط)، والبدائل بالقواعد (`analyzeWithRules` و`rankWithRules`). لا يُستدعى Gemini ولا Supabase: دالة `generateJson` مستبدلة بنسخة وهمية.
-
-### اختبارات الواجهة (Playwright)
-
-```bash
-npx playwright install chromium   # مرة واحدة لتنزيل المتصفح
-npm run test:e2e
-npx playwright show-report        # تقرير HTML بعد التشغيل
-```
-
-- تعمل في **وضع العرض** دائمًا: `scripts/e2e-server.mjs` يضبط مفاتيح Supabase وGemini فارغة (فتتقدّم على `.env.local`)، ويبني نسخة مستقلة في `.next-e2e` ويشغّلها على المنفذ 3100، فلا تلمس البيانات الحقيقية ولا تتعارض مع خادم التطوير.
-- تغطي: فتح كل الصفحات دون أخطاء (الرئيسية، و`/auth`، و`/analyze`، و`/projects`، وخطة الغرس، والمتابعة، و`/credits`، و404)، وروابط الترويسة والتذييل وقائمة الجوال ورابط التخطي، ورسائل الخطأ العربية في نموذج التحليل، والتحليل الكامل برفع صورة حتى حفظ خطة الغرس، و`GET /api/plants` (JSON صحيح، و400 للقيم غير الصالحة)، وعدم وجود تمرير أفقي على عرض 375px.
-- البناء يستغرق نحو دقيقة قبل بدء الاختبارات.
-
-## 6. النشر على Vercel
-
-1. ارفع المشروع إلى GitHub.
-2. في [vercel.com](https://vercel.com) اختر **Add New → Project** واستورد المستودع (سيتعرّف على Next.js تلقائيًا).
-3. في **Environment Variables** تُضاف المتغيرات الخمسة من جدول القسم 5 (`NEXT_PUBLIC_SITE_URL` = رابط Vercel).
-4. اضغط **Deploy**.
-5. في Supabase يُحدَّث **Site URL** و**Redirect URLs** برابط Vercel (الخطوة 5 في إعداد Supabase).
-
-مسارات الذكاء الاصطناعي مضبوطة على `maxDuration = 30` ثانية، ومهلة Gemini بين 15 و18 ثانية، ثم يُستخدم البديل.
-
----
-
-## خارج النطاق (لم يُنفّذ عمدًا)
-
-توليد صورة للمكان بعد التشجير، وخريطة عامة للمواقع، وربط المتطوعين، وتذكير السقي حسب الطقس، وتشخيص أمراض النبات، والمتجر، والمنتدى.
-
-## اختبار الوظائف
-
-راجع [`اختبار-الوظيفة.md`](./اختبار-الوظيفة.md).
+Idea, design and development: Nourah Al-Essi — Etra Bootcamp 2026

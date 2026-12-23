@@ -16,7 +16,7 @@ export interface InlineImage {
   base64: string;
 }
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 /** يرسل نصًا وصورًا اختيارية إلى Gemini ويعيد كائن JSON (غير متحقق منه بعد) */
 export async function generateJson(opts: {
