@@ -12,7 +12,7 @@
 
 **نحو مساحات أكثر اخضرارًا بالذكاء الاصطناعي**
 
-![الصفحة الرئيسية لمنصة غرس](docs/screenshots/home.png)
+![الصفحة الرئيسية لمنصة غرس](docs/screenshots/home-hero.webp)
 
 ## الفكرة
 
@@ -26,15 +26,53 @@
 - **المستشار الزراعي:** يقترح من 3 إلى 5 نباتات من «دليل النباتات بمنطقة الرياض» مع سبب كل اختيار، وتُحفظ في خطة الغرس.
 - **راصد النمو:** يقارن أحدث صورتين ويقدّم تقريرًا وثلاث نصائح للعناية، ويذكّر بالمتابعة كل 14 يومًا.
 
+<a id="screenshots"></a>
+
 ## صور المنصة
 
-| تحليل مساحة جديدة                                  | خطة الغرس                                           |
-| -------------------------------------------------- | --------------------------------------------------- |
-| ![تحليل مساحة جديدة](docs/screenshots/analyze.png) | ![خطة الغرس](docs/screenshots/plan.png)             |
-| **المتابعة**                                       | **مشاريعي**                                         |
-| ![المتابعة](docs/screenshots/growth.png)           | ![مشاريعي](docs/screenshots/projects.png)           |
-| **عن غرس**                                         | **على الجوال**                                      |
-| ![عن غرس](docs/screenshots/about.png)              | ![الرئيسية على الجوال](docs/screenshots/mobile.png) |
+<details open>
+<summary><strong>الرئيسية</strong></summary>
+<br>
+<img src="docs/screenshots/home.webp" width="100%" alt="صفحة الرئيسية في منصة غرس">
+</details>
+
+<details open>
+<summary><strong>تحليل مساحة جديدة</strong></summary>
+<br>
+<img src="docs/screenshots/analyze.webp" width="100%" alt="صفحة تحليل مساحة جديدة في منصة غرس">
+</details>
+
+<details open>
+<summary><strong>خطة الغرس</strong></summary>
+<br>
+<img src="docs/screenshots/plan.webp" width="100%" alt="صفحة خطة الغرس في منصة غرس">
+</details>
+
+<details open>
+<summary><strong>المتابعة</strong></summary>
+<br>
+<img src="docs/screenshots/growth.webp" width="100%" alt="صفحة المتابعة في منصة غرس">
+</details>
+
+<details open>
+<summary><strong>مشاريعي</strong></summary>
+<br>
+<img src="docs/screenshots/projects.webp" width="100%" alt="صفحة مشاريعي في منصة غرس">
+</details>
+
+<details open>
+<summary><strong>عن غرس</strong></summary>
+<br>
+<img src="docs/screenshots/about.webp" width="100%" alt="صفحة عن غرس في منصة غرس">
+</details>
+
+### على الجوال
+
+<p align="center">
+  <img src="docs/screenshots/mobile-home.webp" width="30%" alt="الرئيسية على الجوال">
+  <img src="docs/screenshots/mobile-analyze.webp" width="30%" alt="تحليل مساحة جديدة على الجوال">
+  <img src="docs/screenshots/mobile-plan.webp" width="30%" alt="خطة الغرس على الجوال">
+</p>
 
 ## التقنيات
 
@@ -80,7 +118,7 @@
 
 **Towards greener spaces with AI**
 
-![Ghars home page](docs/screenshots/home.png)
+![Ghars home page](docs/screenshots/home-hero.webp)
 
 ## The idea
 
@@ -96,13 +134,7 @@ Ghars is a free Arabic platform that answers these questions from a single photo
 
 ## Screenshots
 
-| New space analysis                                  | Planting plan                                  |
-| --------------------------------------------------- | ---------------------------------------------- |
-| ![New space analysis](docs/screenshots/analyze.png) | ![Planting plan](docs/screenshots/plan.png)    |
-| **Growth tracking**                                 | **My projects**                                |
-| ![Growth tracking](docs/screenshots/growth.png)     | ![My projects](docs/screenshots/projects.png)  |
-| **About Ghars**                                     | **Mobile**                                     |
-| ![About Ghars](docs/screenshots/about.png)          | ![Home on mobile](docs/screenshots/mobile.png) |
+Full-page desktop and mobile screenshots are in the [screenshots section above](#screenshots).
 
 ## Tech stack
 
