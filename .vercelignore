@@ -1,0 +1,28 @@
+# ملفات لا تُرفع إلى Vercel عند النشر من الجهاز عبر Vercel CLI (صيغة .gitignore).
+# ملاحظة: app/fonts غير مستبعد عمدًا؛ الخطوط تُرفع إلى Vercel لتُدمج داخل الموقع المبني،
+# بينما تبقى مستبعدة من Git (انظر .gitignore) لأن ترخيصها يمنع نشرها في المستودع.
+
+# متغيرات البيئة: كل ملفات .env* عدا القالب (القيم تُضبط في لوحة Vercel)
+.env*
+!.env.example
+
+# المصدر الرسمي (محمي بحقوق النشر)
+sources/
+
+# الاعتماديات ومخرجات البناء (يبنيها Vercel من جديد)
+node_modules/
+.next/
+.next-e2e/
+.swc/
+*.tsbuildinfo
+
+# إعدادات محلية ومخرجات الاختبار
+.claude/
+.vercel/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# صور التوثيق (README فقط، لا يحتاجها الموقع)
+docs/screenshots/
