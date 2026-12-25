@@ -94,6 +94,7 @@
 
 ## المستندات
 
+- [المشروع النهائي: النتائج والاختبارات والروابط](docs/ghars-final-project.pdf)
 - [GHARS — Greener Spaces with AI](<docs/GHARS  Greener Spaces with AI.pdf>)
 - [غرس — عرض النموذج الأولي](<docs/غرس — عرض النموذج الأولي.pdf>)
 - [ghars-ai-feature](docs/ghars-ai-feature.pdf)
@@ -156,6 +157,7 @@ Full details (Supabase setup, data flow, tests and deployment) are in [docs/TECH
 
 ## Documents
 
+- [Final project: results, tests and links (Arabic)](docs/ghars-final-project.pdf)
 - [GHARS — Greener Spaces with AI](<docs/GHARS  Greener Spaces with AI.pdf>)
 - [Ghars — prototype presentation](<docs/غرس — عرض النموذج الأولي.pdf>)
 - [ghars-ai-feature](docs/ghars-ai-feature.pdf)
